@@ -29,7 +29,7 @@ You can install `platemapper` via [pip]:
 
 ## Contributing
 
-Contributions are very welcome. Tests can be run with [tox], please ensure
+Contributions are very welcome. Tests can be run with `uv run pytest`, please ensure
 the coverage at least stays the same before you submit a pull request.
 
 ## License
@@ -53,6 +53,5 @@ If you encounter any problems, please [file an issue] along with a detailed desc
 [napari-plugin-template]: https://github.com/napari/napari-plugin-template
 
 [napari]: https://github.com/napari/napari
-[tox]: https://tox.readthedocs.io/en/latest/
 [pip]: https://pypi.org/project/pip/
 [PyPI]: https://pypi.org/
