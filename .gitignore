@@ -82,3 +82,6 @@ venv/
 
 # written by setuptools_scm
 **/_version.py
+
+# Test against the newest releases, not a lockfile
+uv.lock
