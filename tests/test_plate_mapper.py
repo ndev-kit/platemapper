@@ -117,3 +117,33 @@ def test_plate_mapper_get_styled_plate_map(
 
     assert isinstance(plate_map_styled, pd.io.formats.style.Styler)
     assert plate_map_styled.caption == "Treatment1 Plate Map"
+
+
+def test_styled_plate_map_default_colors(plate_mapper, treatments):
+    plate_mapper.assign_treatments(treatments)
+    html = plate_mapper.get_styled_plate_map("Treatment1").to_html()
+
+    assert "background-color: #0173b2" in html
+    assert "background-color: #de8f05" in html
+
+
+def test_styled_plate_map_repeats_a_list_of_colors(plate_mapper):
+    plate_mapper.assign_treatments(
+        {"Drug": {"a": ["A1"], "b": ["A2"], "c": ["A3"]}}
+    )
+    styled = plate_mapper.get_styled_plate_map("Drug", ["red", "#00ff00"])
+    styled._compute()
+
+    colors = [styled.ctx[(0, column)] for column in range(3)]
+    assert colors == [
+        [("background-color", "red")],
+        [("background-color", "#00ff00")],
+        [("background-color", "red")],
+    ]
+
+
+def test_styled_plate_map_unknown_palette(plate_mapper, treatments):
+    plate_mapper.assign_treatments(treatments)
+
+    with pytest.raises(ValueError, match="Unknown palette 'husl'"):
+        plate_mapper.get_styled_plate_map("Treatment1", "husl")
