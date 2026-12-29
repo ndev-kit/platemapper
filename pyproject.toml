@@ -27,7 +27,6 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
     "pandas[output-formatting]>=2.1",  # Styler.map
-    "seaborn>=0.13",
 ]
 
 [dependency-groups]

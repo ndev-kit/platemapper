@@ -3,6 +3,20 @@ import string
 
 import pandas as pd
 
+# seaborn's "colorblind" palette
+COLORBLIND = [
+    "#0173b2",
+    "#de8f05",
+    "#029e73",
+    "#d55e00",
+    "#cc78bc",
+    "#ca9161",
+    "#fbafe4",
+    "#949494",
+    "#ece133",
+    "#56b4e9",
+]
+
 
 class PlateMapper:
     """
@@ -186,8 +200,10 @@ class PlateMapper:
         ----------
         treatment : str
             The column name of the treatment variable in the plate map DataFrame.
-        palette : str or list, optional
-            The color palette to use for styling. Defaults to 'colorblind'.
+        palette : 'colorblind' or list of str, optional
+            The colors to use for styling, as CSS colors such as '#0173b2' or
+            'orange'. They repeat if there are more values than colors.
+            Defaults to 'colorblind', a palette of 10 colors.
 
         Returns
         -------
@@ -195,16 +211,21 @@ class PlateMapper:
             The styled plate map DataFrame with different background colors for each unique value.
 
         """
-        from seaborn import color_palette
+        if isinstance(palette, str):
+            if palette != "colorblind":
+                raise ValueError(
+                    f"Unknown palette {palette!r}. Use 'colorblind' or a list "
+                    "of colors."
+                )
+            palette = COLORBLIND
 
         self.pivoted_plate_map = self.get_pivoted_plate_map(treatment)
 
         unique_values = pd.unique(self.pivoted_plate_map.values.flatten())
         unique_values = unique_values[pd.notna(unique_values)]
 
-        color_palette_hex = color_palette(palette).as_hex()
         # Create an infinite iterator that cycles through the palette
-        palette_cycle = itertools.cycle(color_palette_hex)
+        palette_cycle = itertools.cycle(palette)
         # Use next() to get the next color
         color_dict = {value: next(palette_cycle) for value in unique_values}
 
