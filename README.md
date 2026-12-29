@@ -3,7 +3,7 @@
 [![License BSD-3](https://img.shields.io/pypi/l/platemapper.svg?color=green)](https://github.com/ndev-kit/platemapper/raw/main/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/platemapper.svg?color=green)](https://pypi.org/project/platemapper)
 [![Python Version](https://img.shields.io/pypi/pyversions/platemapper.svg?color=green)](https://python.org)
-[![tests](https://github.com/ndev-kit/platemapper/workflows/tests/badge.svg)](https://github.com/ndev-kit/platemapper/actions)
+[![ci](https://github.com/ndev-kit/platemapper/actions/workflows/ci.yml/badge.svg)](https://github.com/ndev-kit/platemapper/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/ndev-kit/platemapper/branch/main/graph/badge.svg)](https://codecov.io/gh/ndev-kit/platemapper)
 [![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/platemapper)](https://napari-hub.org/plugins/platemapper)
 
