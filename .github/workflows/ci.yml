@@ -22,3 +22,4 @@ jobs:
     with:
       package: platemapper
       napari: false # the tests need no Qt or display
+      lowest-direct: true
