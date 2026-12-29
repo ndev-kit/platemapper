@@ -25,17 +25,17 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "numpy",
+    "numpy>=1.26",
     "pandas[output-formatting]>=2.1",  # Styler.map
-    "seaborn",
+    "seaborn>=0.13",
 ]
 
 [dependency-groups]
 dev = [
-    "prek",
-    "pytest",
-    "pytest-cov",
-    "ruff",
+    "prek>=0.3",
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "ruff>=0.14",
 ]
 
 [project.entry-points."napari.manifest"]
